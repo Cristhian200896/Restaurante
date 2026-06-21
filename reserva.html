@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar Mesa | Nuestro Restaurante</title>
+    <link rel="stylesheet" href="reserva.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Volver al Inicio
+        </a>
+
+        <div class="reservation-card">
+            <div class="card-header">
+                <h2>Reserva tu Mesa</h2>
+                <p>Disfruta de una experiencia gastronómica inolvidable</p>
+            </div>
+
+            <form action="#" method="POST" class="reservation-form">
+                
+                <div class="form-group">
+                    <label for="name">Nombre Completo</label>
+                    <div class="input-container">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" name="name" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <div class="input-container">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="juan@correo.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Fecha</label>
+                        <div class="input-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Hora</label>
+                        <div class="input-container">
+                            <i class="fas fa-clock"></i>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Número de Personas</label>
+                    <div class="input-container">
+                        <i class="fas fa-users"></i>
+                        <select id="guests" name="guests" required>
+                            <option value="" disabled selected>Selecciona cantidad</option>
+                            <option value="1">1 Persona</option>
+                            <option value="2">2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas</option>
+                            <option value="5">5 Personas</option>
+                            <option value="6">6+ Personas (Contacto directo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notas especiales o Alergias (Opcional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Ej. Silla para bebé, alergia al gluten..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirmar Reserva</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

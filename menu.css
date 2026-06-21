@@ -1,0 +1,179 @@
+:root {
+    --bg-dark: #12171a;       /* Fondo súper oscuro para contrastar alimentos */
+    --card-dark: #1c2327;     /* Fondo de la tarjeta */
+    --accent-color: #ff9f43;  /* Dorado/Naranja apetitoso */
+    --text-light: #f5f6fa;
+    --text-muted: #a4b0be;
+    --border-color: #2c353a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 20px 15px;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px; /* Un poco más ancho para albergar columnas en PC */
+    margin: 0 auto;
+}
+
+/* Botón Regresar */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--accent-color);
+}
+
+/* Encabezado */
+.menu-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.menu-header h1 {
+    font-size: 36px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.menu-header p {
+    color: var(--accent-color);
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* Estructura en Grilla (Por defecto vertical para Celulares) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Tarjeta del Menú */
+.menu-card {
+    background-color: var(--card-dark);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contenedor de Imagen */
+.card-image {
+    position: relative;
+    width: 100%;
+    height: 220px; /* Altura perfecta de visualización en smartphones */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita que la foto se deforme */
+}
+
+/* Etiquetas (Badges) encima de las imágenes */
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.badge.popular { background-color: #eb4d4b; }
+.badge.nuevo { background-color: #2ed573; }
+
+/* Cuerpo de la Tarjeta */
+.card-body {
+    padding: 20px;
+}
+
+.card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-body h3 {
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.card-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.card-description {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Botón inferior para ir a pedir */
+.menu-footer-action {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-order-now {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--accent-color);
+    color: #12171a;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(255, 159, 67, 0.4);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-order-now:hover {
+    background-color: #ff8f23;
+    transform: scale(1.02);
+}
+
+/* Optimización para Tablets y Computadoras */
+@media (min-width: 650px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr); /* Se divide en 2 columnas en pantallas más amplias */
+    }
+}

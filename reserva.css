@@ -1,0 +1,180 @@
+/* Variables de color para fácil personalización */
+:root {
+    --bg-color: #f4f1ea;
+    --card-bg: #ffffff;
+    --primary-color: #2c3e50;
+    --accent-color: #b89454;
+    --text-color: #333333;
+    --text-light: #777777;
+    --border-color: #dddddd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+/* Botón Regresar */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+.btn-back:hover {
+    color: var(--accent-color);
+}
+
+/* Tarjeta del Formulario */
+.reservation-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border-top: 5px solid var(--accent-color);
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 30px 40px;
+    text-align: center;
+}
+
+.card-header h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.card-header p {
+    color: #e0e0e0;
+    font-size: 14px;
+}
+
+/* Formulario */
+.reservation-form {
+    padding: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+/* Contenedores de Input con Icono */
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-container i {
+    position: absolute;
+    left: 15px;
+    color: var(--text-light);
+    font-size: 16px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 12px 12px 45px; /* Espacio a la izquierda para el icono */
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #fafafa;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+textarea {
+    padding: 12px; /* Las notas no llevan icono incorporado */
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-color);
+    background-color: #ffffff;
+    box-shadow: 0 0 5px rgba(184, 148, 84, 0.2);
+}
+
+/* Botón Enviar */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: #a38144;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Adaptación para pantallas pequeñas (Móviles) */
+@media (max-width: 480px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .card-header, .reservation-form {
+        padding: 20px;
+    }
+}

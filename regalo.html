@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjetas de Regalo - Shake Shack Réplica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="regalo.css">
+
+    <div class="wrapper">
+
+        <header class="main-header">
+            <div class="logo-section">
+                <a href="index.html">
+                    <svg viewBox="0 0 100 100" width="40" height="40">
+                        <path d="M15,45 Q50,20 85,45 Z" fill="none" stroke="#5c9630" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="12" y="52" width="76" height="8" rx="3" fill="#5c9630"/>
+                        <path d="M20,68 Q35,62 50,68 Q65,62 80,68" fill="none" stroke="#5c9630" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M18,78 Q50,90 82,78 Z" fill="none" stroke="#5c9630" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="index.html" class="back-link">← VOLVER AL INICIO</a>
+        </header>
+
+        <main class="giftcard-section">
+            
+            <!-- VISTA PREVIA DE LA TARJETA -->
+            <div class="giftcard-visuals">
+                <div class="card-preview-container">
+                    <div class="card-preview" id="giftCardGraphic">
+                        <div class="card-header-logo">
+                            <div class="card-logo-text">SHAKE<span>SHACK</span></div>
+                            <div class="card-chip"></div>
+                        </div>
+                        <div class="card-amount-display" id="cardAmountLabel">S/ 50</div>
+                        <div class="card-footer-info">
+                            <span id="cardRecipientLabel">Para: Alguien Especial</span>
+                            <span>GIFT CARD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULARIO DE CONFIGURACIÓN -->
+            <div class="giftcard-form-container">
+                <h1>Tarjetas de Regalo</h1>
+                <p class="giftcard-description">Regala el sabor inconfundible de nuestras Burgers & Shakes. Elige el monto, personaliza tu mensaje y envíala de forma digital instantáneamente.</p>
+                
+                <form id="giftCardForm" onsubmit="event.preventDefault(); alert('¡Tarjeta añadida a la orden!');">
+                    
+                    <!-- Selección de Monto -->
+                    <div class="form-group">
+                        <label class="form-label">1. Selecciona el Monto</label>
+                        <div class="amount-options">
+                            <button type="button" class="amount-btn active" onclick="setAmount(50, this)">S/ 50</button>
+                            <button type="button" class="amount-btn" onclick="setAmount(100, this)">S/ 100</button>
+                            <button type="button" class="amount-btn" onclick="setAmount(150, this)">S/ 150</button>
+                            <button type="button" class="amount-btn" onclick="setAmount(200, this)">S/ 200</button>
+                        </div>
+                        <div class="custom-amount-wrapper">
+                            <span>S/</span>
+                            <input type="number" id="customAmount" class="input-custom-amount" placeholder="Otro monto personalizado" min="20" max="1000" oninput="updateCustomAmount(this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Datos de Envío -->
+                    <div class="form-group">
+                        <label class="form-label" for="recipientName">2. ¿Para quién es?</label>
+                        <input type="text" id="recipientName" class="input-field" placeholder="Nombre del destinatario" required oninput="updateRecipient(this.value)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="recipientEmail">3. Correo Electrónico</label>
+                        <input type="email" id="recipientEmail" class="input-field" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="cardMessage">4. Mensaje Personalizado (Opcional)</label>
+                        <textarea id="cardMessage" class="input-field" placeholder="¡Disfruta de una deliciosa ShackBurger! Con cariño..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit-order">Comprar Tarjeta de Regalo</button>
+
+                </form>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        const cardAmountLabel = document.getElementById('cardAmountLabel');
+        const cardRecipientLabel = document.getElementById('cardRecipientLabel');
+        const customAmountInput = document.getElementById('customAmount');
+        const amountButtons = document.querySelectorAll('.amount-btn');
+
+        function setAmount(amount, buttonElement) {
+            // Remover clase activa de todos los botones fijos
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Activar botón seleccionado
+            buttonElement.classList.add('active');
+            
+            // Limpiar input personalizado
+            customAmountInput.value = '';
+            
+            // Actualizar gráfica
+            cardAmountLabel.innerText = `S/ ${amount}`;
+        }
+
+        function updateCustomAmount(value) {
+            // Remover estado activo de botones fijos si el usuario escribe un monto propio
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+            
+            if (value) {
+                cardAmountLabel.innerText = `S/ ${value}`;
+            } else {
+                cardAmountLabel.innerText = 'S/ 0';
+            }
+        }
+
+        function updateRecipient(value) {
+            if (value.trim() !== "") {
+                cardRecipientLabel.innerText = `Para: ${value}`;
+            } else {
+                cardRecipientLabel.innerText = 'Para: Alguien Especial';
+            }
+        }
+    </script>
+
+    <script>
+        if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

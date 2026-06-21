@@ -1,0 +1,177 @@
+:root {
+    --bg-dark: #1e272e;      /* Fondo oscuro estilo carbón */
+    --card-dark: #2f3640;    /* Fondo de tarjetas */
+    --accent-color: #ffa502; /* Naranja fuego para destacar */
+    --text-light: #f5f6fa;   /* Texto principal claro */
+    --text-gray: #dcdde1;    /* Texto secundario */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 20px 15px;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px; /* Contenedor compacto ideal para lectura en móviles */
+    margin: 0 auto;
+}
+
+/* Botón Regresar */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 600;
+    margin-bottom: 25px;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.btn-back:hover {
+    color: var(--accent-color);
+}
+
+/* Encabezado Principal */
+.about-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.about-header h1 {
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+}
+
+.about-header .subtitle {
+    font-size: 15px;
+    color: var(--text-gray);
+    font-style: italic;
+}
+
+/* Bloque de texto de la Historia */
+.story-box {
+    background-color: var(--card-dark);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border-left: 4px solid var(--accent-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.story-box h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.story-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-gray);
+    margin-bottom: 12px;
+}
+
+.story-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* Cuadrícula de Pilares/Valores */
+.pillars-grid {
+    display: flex;
+    flex-direction: column; /* Diseño en lista por defecto (móvil amigable) */
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.pillar-card {
+    background-color: var(--card-dark);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.pillar-card i {
+    font-size: 28px;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.pillar-card h4 {
+    font-size: 17px;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.pillar-card p {
+    font-size: 13.5px;
+    color: var(--text-gray);
+    line-height: 1.4;
+}
+
+/* Cierre de página y botón de Acción */
+.about-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+blockquote {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text-gray);
+    margin-bottom: 25px;
+    position: relative;
+    padding: 0 10px;
+}
+
+.btn-cta {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 165, 2, 0.3);
+}
+
+.btn-cta:hover {
+    background-color: #e19000;
+    transform: scale(1.03);
+}
+
+.btn-cta:active {
+    transform: scale(0.98);
+}
+
+/* Optimización para tablets y pantallas de computadora */
+@media (min-width: 600px) {
+    .pillars-grid {
+        flex-direction: row; /* Pasa de lista vertical a columnas horizontales en pantallas grandes */
+    }
+    
+    .pillar-card {
+        flex: 1;
+    }
+
+    .about-header h1 {
+        font-size: 40px;
+    }
+}

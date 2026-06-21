@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedir en Línea | Nuestro Restaurante</title>
+    <link rel="stylesheet" href="pedir.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Volver al Inicio
+        </a>
+
+        <div class="order-header">
+            <h2>Nuestro Menú en Línea</h2>
+            <p>Arma tu pedido y te lo llevamos a la puerta de tu casa</p>
+        </div>
+
+        <div class="menu-section">
+            <h3><i class="fas fa-hamburger"></i> Hamburguesas</h3>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h4>Clásica con Queso</h4>
+                    <p>Carne de res, queso cheddar, lechuga, tomate y salsa especial.</p>
+                    <span class="price">s/. 12.90</span>
+                </div>
+                <div class="item-action">
+                    <button class="btn-add"><i class="fas fa-plus"></i> Agregar</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-info">
+                    <h4>BBQ Bacon Burger</h4>
+                    <p>Doble carne, tocino crujiente, aros de cebolla y mucha salsa BBQ.</p>
+                    <span class="price">s/. 15.50</span>
+                </div>
+                <div class="item-action">
+                    <button class="btn-add"><i class="fas fa-plus"></i> Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h3><i class="fas fa-blender"></i> Bebidas</h3>
+            
+            <div class="menu-item">
+                <div class="item-info">
+                    <h4>Limonada Imperial</h4>
+                    <p>Hierbabuena fresca, limón y un toque de jarabe de goma.</p>
+                    <span class="price">s/. 6.00</span>
+                </div>
+                <div class="item-action">
+                    <button class="btn-add"><i class="fas fa-plus"></i> Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="cart-info">
+                <i class="fas fa-shopping-basket"></i>
+                <div>
+                    <span class="cart-count">0 productos</span>
+                    <span class="cart-total">Total: s/. 0.00</span>
+                </div>
+            </div>
+            <button class="btn-view-cart">Ver Carrito <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tu Pedido</h3>
+                <span class="close-modal" id="closeCart">&times;</span>
+            </div>
+            
+            <div class="modal-body" id="cart-items-container">
+                </div>
+
+            <div class="modal-footer-summary">
+                <div class="cart-total-modal">
+                    <span>Total a pagar:</span>
+                    <strong id="modal-total-price">s/. 0.00</strong>
+                </div>
+                <button class="btn-checkout">Proceder al Pago / Enviar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estructura de datos para almacenar el carrito de compras
+        let carrito = [];
+
+        // Elementos del DOM
+        const cartCountText = document.querySelector(".cart-count");
+        const cartTotalText = document.querySelector(".cart-total");
+        const itemsContainer = document.getElementById("cart-items-container");
+        const modalTotalText = document.getElementById("modal-total-price");
+        const botonesAgregar = document.querySelectorAll(".btn-add");
+        const modal = document.getElementById("cartModal");
+        const btnOpen = document.querySelector(".btn-view-cart");
+        const btnClose = document.getElementById("closeCart");
+
+        // --- FUNCIÓN PARA ACTUALIZAR LA INTERFAZ COMPLETA ---
+        function actualizarInterfaz() {
+            // 1. Limpiar el contenedor del modal
+            itemsContainer.innerHTML = "";
+
+            if (carrito.length === 0) {
+                itemsContainer.innerHTML = `<p style="text-align:center; color:#777; padding:20px;">Tu carrito está vacío.</p>`;
+                cartCountText.innerText = "0 productos";
+                cartTotalText.innerText = "Total: s/. 0.00";
+                modalTotalText.innerText = "s/. 0.00";
+                return;
+            }
+
+            let totalProductos = 0;
+            let precioTotal = 0;
+
+            // 2. Dibujar cada elemento en el modal y calcular totales
+            carrito.forEach((item, index) => {
+                totalProductos += item.cantidad;
+                precioTotal += item.precio * item.cantidad;
+
+                const itemRow = document.createElement("div");
+                itemRow.classList.add("cart-item-row"); // Usamos clases claras para CSS
+                itemRow.innerHTML = `
+                    <div class="cart-item-details">
+                        <span class="cart-item-name">${item.nombre}</span>
+                        <span class="cart-item-price">s/. ${(item.precio * item.cantidad).toFixed(2)}</span>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button onclick="cambiarCantidad(${index}, -1)" class="btn-qty"><i class="fas fa-minus"></i></button>
+                        <span class="cart-item-qty">${item.cantidad}</span>
+                        <button onclick="cambiarCantidad(${index}, 1)" class="btn-qty"><i class="fas fa-plus"></i></button>
+                    </div>
+                `;
+                itemsContainer.appendChild(itemRow);
+            });
+
+            // 3. Modificar los textos de la barra flotante e interior del modal
+            cartCountText.innerText = `${totalProductos} producto${totalProductos > 1 ? 's' : ''}`;
+            cartTotalText.innerText = `Total: s/. ${precioTotal.toFixed(2)}`;
+            modalTotalText.innerText = `s/. ${precioTotal.toFixed(2)}`;
+        }
+
+        // --- AGREGAR PRODUCTO DESDE EL MENÚ ---
+        botonesAgregar.forEach(boton => {
+            boton.addEventListener("click", function() {
+                const itemElement = this.closest(".menu-item");
+                const nombre = itemElement.querySelector("h4").innerText;
+                const precioTexto = itemElement.querySelector(".price").innerText;
+                const precio = parseFloat(precioTexto.replace("s/.", "").trim());
+
+                // Verificar si ya existe en el carrito
+                const existe = carrito.find(item => item.nombre === nombre);
+
+                if (existe) {
+                    existe.cantidad += 1;
+                } else {
+                    carrito.push({ nombre, precio, cantidad: 1 });
+                }
+
+                actualizarInterfaz();
+
+                // Animación de feedback rápido en el botón
+                const textoOriginal = this.innerHTML;
+                this.innerHTML = `<i class="fas fa-check"></i> ¡Listo!`;
+                setTimeout(() => { this.innerHTML = textoOriginal; }, 600);
+            });
+        });
+
+        // --- CONFIGURACIÓN DE LOS BOTONES + Y - DEL INTERIOR DEL CARRITO ---
+        window.cambiarCantidad = function(index, cambio) {
+            carrito[index].cantidad += cambio;
+
+            // Si llega a 0, se elimina de la lista
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+            actualizarInterfaz();
+        };
+
+        // --- EVENTOS DEL MODAL (ABRIR Y CERRAR) ---
+        btnOpen.onclick = () => modal.style.display = "flex";
+        btnClose.onclick = () => modal.style.display = "none";
+        window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+
+        // Forzar redirección al actualizar si es necesario
+        if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+            window.location.href = "index.html";
+        }
+
+        // Arrancar la página limpia
+        actualizarInterfaz();
+    </script>
+</body>
+</html>

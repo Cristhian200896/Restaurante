@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Ayuda | Nuestra Hamburguesería</title>
+    <link rel="stylesheet" href="ayuda.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Volver al Inicio
+        </a>
+
+        <div class="help-header">
+            <h2>¿Cómo podemos ayudarte?</h2>
+            <p>Encuentra respuestas rápidas sobre tus pedidos, reservas y delivery.</p>
+        </div>
+
+        <div class="faq-container">
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Cuánto tarda en llegar mi pedido a domicilio?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>El tiempo promedio de entrega es de 30 a 45 minutos. En días lluviosos o fines de semana por la noche, podría extenderse hasta 60 minutos. ¡Siempre trabajamos para que tus burgers lleguen calientes!</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Puedo modificar los ingredientes de mi hamburguesa?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>¡Por supuesto! Al hacer tu pedido en línea, puedes agregar notas especiales para quitar vegetales, cambiar el tipo de queso o pedir salsas aparte. (Nota: no se pueden hacer cambios que alteren el gramaje de la carne directamente desde la web).</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Con cuánta anticipación debo reservar una mesa?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Te recomendamos reservar con al menos 2 horas de anticipación a través de nuestra pestaña de reservas. Si deseas venir un viernes o sábado por la noche, lo ideal es reservar el día anterior para asegurar tu lugar.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span>¿Cuáles son los métodos de pago aceptados?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Aceptamos todas las tarjetas de crédito y débito (Visa, Mastercard, Amex), transferencias directas, pagos mediante aplicativos móviles (Yape/Plin o equivalentes) y efectivo contra entrega.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="support-footer">
+            <h3>¿Aún tienes dudas?</h3>
+            <p>Si no encontraste lo que buscabas, escríbenos directamente.</p>
+            <div class="support-buttons">
+                <a href="https://wa.me/tu-numero" class="btn-support wa"><i class="fab fa-whatsapp"></i> WhatsApp Soporte</a>
+                <a href="mailto:soporte@tusitio.com" class="btn-support mail"><i class="fas fa-envelope"></i> Enviar Correo</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = document.querySelectorAll(".faq-question");
+
+        questions.forEach(question => {
+            question.addEventListener("click", function() {
+                const item = this.parentElement;
+                
+                // Cierra los otros acordeones si se abre uno nuevo (opcional)
+                document.querySelectorAll(".faq-item").forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove("active");
+                    }
+                });
+
+                // Activa o desactiva la pregunta actual
+                item.classList.toggle("active");
+            });
+        });
+    </script>
+
+    <script>
+        if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

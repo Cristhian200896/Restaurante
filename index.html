@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shake Shack - Versión Final con Modos de Servicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        
+        <header class="main-header">
+            <div class="header-container">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">☰</button>
+
+                <div class="logo-section">
+                    <svg class="shack-logo" viewBox="0 0 100 100" width="40" height="40">
+                        <path d="M15,45 Q50,20 85,45 Z" fill="none" stroke="#5c9630" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="12" y="52" width="76" height="8" rx="3" fill="#5c9630"/>
+                        <path d="M20,68 Q35,62 50,68 Q65,62 80,68" fill="none" stroke="#5c9630" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M18,78 Q50,90 82,78 Z" fill="none" stroke="#5c9630" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <nav class="top-nav" id="topNav">
+                    <a href="#seccion-horarios" class="nav-link">HORARIOS</a>
+                    <a href="regalo.html" class="nav-link">TARJETAS DE REGALO</a>
+                    <a href="tienda.html" class="nav-link">TIENDA</a>
+                    <a href="reserva.html" class="nav-link">RESERVAR MESA</a>
+                    <a href="pedir.html" class="nav-link">PEDIR EN LINEA</a>
+                    <a href="quienes.html" class="nav-link">QUIENES SOMOS</a>
+                <a href="ayuda.html" class="nav-link">AYUDA</a>
+                </nav>
+
+                <div class="header-right">
+                    <button class="icon-btn" aria-label="Notificaciones">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </button>
+                    <a href="#" class="btn-signin">Sign In</a>
+                    <a href="#" class="btn-order">Order Now</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-banner">
+            <div class="hero-container">
+                <div class="promo-card">
+                    <h1 class="promo-title">¡Los puestos de pollo gratis han vuelto!</h1>
+                    <p class="promo-subtitle">Consigue un Chicken Shack GRATIS con una compra mínima de $10 solo del 20 al 27 de abril. Usa el código: <strong>POLLO DE PRIMAVERA</strong></p>
+                    <div class="promo-actions">
+                        <a href="#" class="btn-order-now">ORDER NOW</a>
+                        <a href="#" class="link-terms">See Terms</a>
+                    </div>
+                </div>
+
+                <div class="hero-visuals">
+                    <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?q=80&w=600" alt="Chicken Shack Burger" class="burger-image">
+                    <div class="shack-outline-bg"></div>
+                </div>
+
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <div class="category-bar">
+            <div class="category-container">
+                <span class="category-title">BURGERS & MORE</span>
+            </div>
+        </div>
+
+    </div> <footer class="footer-horario" id="seccion-horarios">
+        <div class="footer-contenido">
+            
+            <div class="footer-col-izquierda">
+                <h2>Nuestros Horarios</h2>
+                <div class="horario-grid">
+                    <span class="dia">Viernes:</span>
+                    <span class="hora">12:00 - 23:00</span>
+                    
+                    <span class="dia">Sábado:</span>
+                    <span class="hora">12:00 - 23:00</span>
+                    
+                    <span class="dia">Domingo:</span>
+                    <span class="hora">12:00 - 18:00</span>
+                </div>
+
+                <h2>Nuestra Ubicación</h2>
+                <div class="ubicacion-bloque">
+                    <p>Av. Universitaria 3501, Urb. San Agustín</p>
+                    <p>Comas - Lima - Perú</p>
+                </div>
+            </div>
+
+            <div class="footer-col-derecha">
+                <h2>Tipos de Servicio</h2>
+                <div class="servicio-bloque">
+                    <p>Ofrecemos atención directa en nuestro amplio salón.</p>
+                    <h2>ATENCIÓN AL LOCAL</h2>
+                    <p>Nos encontramos en la Av. Universitaria 3501, Urb. San Agustín</p>
+                    <h2>PARA LLEVAR</h2>
+                    <p>¿Llevas prisa? Haz tu pedido online o por llama al +51 904 349 430.</p>
+                </div>
+            </div>
+
+            <div class="copyright-bloque">
+                <p>&copy; 2026 Shake Shack Réplica. Todos los derechos reservados. Desarrollado para Comas, PE.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51999999999" class="btn-whatsapp" target="_blank">
+        <svg viewBox="0 0 448 512">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+    </a>
+
+    <script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const boton = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('topNav');
+
+        // 1. Controlar la apertura/cierre al presionar el botón de tres líneas
+        boton.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita que este clic se propague al resto del documento
+            menu.classList.toggle('show');
+            boton.innerHTML = menu.classList.contains('show') ? '✕' : '☰';
+        });
+
+        // 2. Cerrar el menú al hacer clic fuera de él
+        document.addEventListener('click', (evento) => {
+            // Si el menú está abierto...
+            if (menu.classList.contains('show')) {
+                // ...y el clic NO fue ni en el menú ni en el botón de abrir/cerrar
+                if (!menu.contains(evento.target) && !boton.contains(evento.target)) {
+                    menu.classList.remove('show');
+                    boton.innerHTML = '☰';
+                }
+            }
+        });
+
+        // 3. Adicional: Cerrar el menú si se hace clic en una opción de navegación (ej. Horarios)
+        menu.addEventListener('click', () => {
+            menu.classList.remove('show');
+            boton.innerHTML = '☰';
+        });
+    });
+    </script>
+
+    <script>
+        if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

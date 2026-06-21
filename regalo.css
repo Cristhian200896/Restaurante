@@ -1,0 +1,292 @@
+    /* Variables de color de Shake Shack */
+        :root {
+            --shack-green: #5c9630;
+            --shack-dark: #1a1a1a;
+            --shack-light-grey: #f8f9fa;
+            --shack-border: #e0e0e0;
+            --shack-white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            background-color: orangered;
+            color: var(--shack-dark);
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Encabezado */
+        .main-header {
+            background-color: var(--shack-white);
+            border-bottom: 2px solid var(--shack-border);
+            padding: 15px 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--shack-green);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Contenedor Principal */
+        .giftcard-section {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            background-color: var(--shack-white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Columna Izquierda: Visualización de Tarjeta */
+        .giftcard-visuals {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .card-preview-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 400px;
+            height: 240px;
+        }
+
+        .card-preview {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #111 0%, #2c3e50 100%);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(92,150,48,0.2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card-header-logo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .card-logo-text {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-weight: 900;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .card-logo-text span {
+            color: var(--shack-green);
+        }
+
+        .card-chip {
+            width: 45px;
+            height: 35px;
+            background: linear-gradient(135deg, #e0a96d 0%, #9b6a36 100%);
+            border-radius: 6px;
+        }
+
+        .card-amount-display {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .card-footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+        }
+
+        /* Columna Derecha: Configuración del Pedido */
+        .giftcard-form-container {
+            flex: 1;
+        }
+
+        .giftcard-form-container h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .giftcard-description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Botones de Monto Fijo */
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .amount-btn {
+            background-color: var(--shack-white);
+            border: 2px solid var(--shack-border);
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .amount-btn:hover {
+            border-color: var(--shack-dark);
+        }
+
+        .amount-btn.active {
+            background-color: var(--shack-dark);
+            border-color: var(--shack-dark);
+            color: var(--shack-white);
+        }
+
+        /* Input Personalizado */
+        .custom-amount-wrapper {
+            position: relative;
+        }
+
+        .custom-amount-wrapper span {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 700;
+            color: #666;
+        }
+
+        .input-custom-amount {
+            width: 100%;
+            padding: 12px 12px 12px 30px;
+            font-size: 16px;
+            border: 2px solid var(--shack-border);
+            border-radius: 8px;
+            outline: none;
+            font-weight: 600;
+        }
+
+        .input-custom-amount:focus {
+            border-color: var(--shack-green);
+        }
+
+        /* Inputs de Texto normales */
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 2px solid var(--shack-border);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            border-color: var(--shack-green);
+        }
+
+        textarea.input-field {
+            resize: vertical;
+            height: 100px;
+        }
+
+        /* Botón de Compra */
+        .btn-submit-order {
+            width: 100%;
+            background-color: var(--shack-green);
+            color: var(--shack-white);
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit-order:hover {
+            background-color: #4a7a26;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .giftcard-section {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .amount-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }

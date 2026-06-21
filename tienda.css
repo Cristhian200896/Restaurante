@@ -1,0 +1,73 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body {
+    background-color: orange;
+}
+
+.shop{
+padding:50px 20px;
+text-align:center;
+}
+
+.shop h1{
+font-size:3rem;
+margin-bottom:40px;
+}
+
+.productos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+max-width:1200px;
+margin:auto;
+}
+
+.producto{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.producto img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.producto h3{
+margin-top:15px;
+}
+
+.producto p{
+margin-top:10px;
+font-size:1.2rem;
+font-weight:bold;
+color:#6ab04c;
+}
+
+@media(max-width:768px){
+
+.shop h1{
+font-size:2rem;
+}
+
+}
+
+/* Botón Regresar */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
